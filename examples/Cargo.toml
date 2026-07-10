@@ -1,0 +1,54 @@
+[package]
+name = "examples"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[[bin]]
+name = "full_server"
+path = "full_server.rs"
+
+[[bin]]
+name = "full_client"
+path = "full_client.rs"
+
+[[bin]]
+name = "transport_server"
+path = "transport_server.rs"
+
+[[bin]]
+name = "transport_client"
+path = "transport_client.rs"
+
+[[bin]]
+name = "servant_locator_server"
+path = "servant_locator_server.rs"
+
+[[bin]]
+name = "servant_locator_client"
+path = "servant_locator_client.rs"
+
+[[bin]]
+name = "bidirectional_client"
+path = "bidirectional_client.rs"
+
+[[bin]]
+name = "bidirectional_server"
+path = "bidirectional_server.rs"
+
+[dependencies]
+ice0 = { path = "../ice0", features = ["all"] }
+
+# For HTTP/3 CryptoProvider
+rustls = { version = "0.23", features = ["aws-lc-rs"] }
+serde_json = { workspace = true }
+
+tokio = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+bincode = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow = { workspace = true }
+rand = "0.8"

@@ -1,0 +1,69 @@
+[package]
+name = "ice0"
+version.workspace = true
+edition.workspace = true
+description.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+authors.workspace = true
+
+[features]
+default = ["tcp", "ssl"]
+tcp = []
+udp = []
+ssl = ["tokio-rustls", "rustls", "rustls-pemfile", "rustls-native-certs", "webpki-roots", "aws-lc-rs"]
+ws = ["tokio-tungstenite", "tungstenite", "ssl"]
+wss = ["ws"]
+http2 = ["h2", "http", "ssl"]
+http3 = ["quinn"]
+ipc = ["interprocess", "interprocess/tokio"]
+all = ["tcp", "udp", "ssl", "ws", "wss", "http2", "http3", "ipc"]
+full = ["tokio/full", "all"]
+
+[dependencies]
+ice0-macro = { workspace = true }
+
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+bytes = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+dashmap = { workspace = true }
+socket2 = { workspace = true }
+rand = "0.8"
+
+# SSL/TLS (optional)
+tokio-rustls = { version = "0.26", optional = true }
+rustls = { version = "0.23", features = ["aws-lc-rs"], optional = true }
+rustls-pemfile = { version = "2", optional = true }
+rustls-native-certs = { version = "0.8", optional = true }
+webpki-roots = { version = "0.26", optional = true }
+
+# WebSocket (optional)
+tokio-tungstenite = { version = "0.24", optional = true }
+tungstenite = { version = "0.24", optional = true }
+
+# HTTP/2 (optional)
+h2 = { version = "0.4", optional = true }
+http = { version = "1", optional = true }
+
+# HTTP/3 (QUIC) (optional)
+quinn = { version = "0.11", optional = true }
+
+# IPC (optional)
+interprocess = { version = "2.4", optional = true }
+
+# AWS LC for rustls CryptoProvider (optional)
+aws-lc-rs = { version = "1.12", optional = true }
